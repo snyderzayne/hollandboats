@@ -54,7 +54,35 @@ document.addEventListener('DOMContentLoaded', function () {
     el.textContent = new Date().getFullYear();
   });
 
-  /* ---------- Contact form submit (Netlify Forms) ---------- */
+  /* ---------- Netlify Forms submit (shared by the contact and price estimate forms) ---------- */
+  function sendNetlifyForm(form, submitButton, successEl, errorEl) {
+    var buttonText = submitButton.textContent;
+    var body = new URLSearchParams(new FormData(form)).toString();
+    successEl.classList.remove('is-visible');
+    errorEl.classList.remove('is-visible');
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending…';
+
+    return fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: body
+    }).then(function (res) {
+      if (!res.ok) throw new Error('Form submission failed: ' + res.status);
+      return true;
+    }).catch(function () {
+      return false;
+    }).then(function (sent) {
+      var message = sent ? successEl : errorEl;
+      submitButton.disabled = false;
+      submitButton.textContent = buttonText;
+      message.classList.add('is-visible');
+      message.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return sent;
+    });
+  }
+
+  /* ---------- Contact form ---------- */
   var contactForm = document.querySelector('[data-contact-form]');
   if (contactForm) {
     var formSuccess = document.querySelector('[data-form-success]');
@@ -63,27 +91,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      var body = new URLSearchParams(new FormData(contactForm)).toString();
-      formSuccess.classList.remove('is-visible');
-      formError.classList.remove('is-visible');
-      submitButton.disabled = true;
-      submitButton.textContent = 'Sending…';
-
-      fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: body
-      }).then(function (res) {
-        if (!res.ok) throw new Error('Form submission failed: ' + res.status);
-        contactForm.reset();
-        return formSuccess;
-      }).catch(function () {
-        return formError;
-      }).then(function (message) {
-        submitButton.disabled = false;
-        submitButton.textContent = 'Send message';
-        message.classList.add('is-visible');
-        message.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      sendNetlifyForm(contactForm, submitButton, formSuccess, formError).then(function (sent) {
+        if (sent) contactForm.reset();
       });
     });
   }
@@ -388,6 +397,9 @@ document.addEventListener('DOMContentLoaded', function () {
     var pcNotes = priceModal.querySelector('[data-config-notes]');
     var pcError = priceModal.querySelector('[data-config-error]');
     var pcSaveBtn = priceModal.querySelector('[data-config-save]');
+    var pcForm = priceModal.querySelector('[data-config-form]');
+    var pcSuccess = priceModal.querySelector('[data-config-success]');
+    var pcSendError = priceModal.querySelector('[data-config-send-error]');
     var pcSendBtn = priceModal.querySelector('[data-config-send]');
     var pcCloseBtn = priceModal.querySelector('.price-config-close');
     var pcHideTimeout = null;
@@ -480,8 +492,9 @@ document.addEventListener('DOMContentLoaded', function () {
           pcBody.appendChild(renderGroup(group.title, group.type, group.items, groupName, group.allowNone, group.noneLabel));
         });
       }
-      pcName.value = '';
-      pcNotes.value = '';
+      pcForm.reset();
+      pcSuccess.classList.remove('is-visible');
+      pcSendError.classList.remove('is-visible');
       pcError.setAttribute('hidden', '');
       updateTotal();
 
@@ -502,24 +515,12 @@ document.addEventListener('DOMContentLoaded', function () {
       }, 220);
     }
 
-    function buildSummaryText() {
-      var lines = collectSelections();
-      var total = 0;
-      lines.forEach(function (l) { total += l.price; });
-      var name = pcName.value.trim() || 'Not provided';
-      var notes = pcNotes.value.trim();
-      var text = "Holland's Boat Shop — Price Estimate\n";
-      text += currentConfig.name + '\n';
-      text += 'Date: ' + new Date().toLocaleDateString('en-US') + '\n';
-      text += 'Customer: ' + name + '\n\n';
-      text += 'Selections:\n';
-      lines.forEach(function (l) {
-        text += '  - ' + l.label + ': ' + formatMoney(l.price) + '\n';
-      });
-      text += '\nEstimated total: ' + formatMoney(total) + '\n';
-      if (notes) text += '\nCustomer notes:\n' + notes + '\n';
-      text += '\nThis is an estimate built from the current price sheet. Final pricing is confirmed by the shop before any order.\n';
-      return text;
+    function fillEstimateFields() {
+      priceModal.querySelector('[data-config-field-model]').value = currentConfig.name;
+      priceModal.querySelector('[data-config-field-selections]').value = collectSelections().map(function (l) {
+        return l.label + ': ' + formatMoney(l.price);
+      }).join('\n');
+      priceModal.querySelector('[data-config-field-total]').value = pcTotal.textContent;
     }
 
     function validatePcName() {
@@ -578,15 +579,12 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }
 
-    if (pcSendBtn) {
-      pcSendBtn.addEventListener('click', function () {
-        if (!validatePcName()) return;
-        var text = buildSummaryText();
-        var subject = 'Price estimate request — ' + currentConfig.name;
-        var mailto = 'mailto:hollandsboatshopinc@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
-        window.location.href = mailto;
-      });
-    }
+    pcForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      pcError.setAttribute('hidden', '');
+      fillEstimateFields();
+      sendNetlifyForm(pcForm, pcSendBtn, pcSuccess, pcSendError);
+    });
 
     priceConfigButtons.forEach(function (button) {
       button.addEventListener('click', function () {

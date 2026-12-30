@@ -318,17 +318,36 @@
           <strong data-config-total>$0</strong>
         </div>
         <p class="price-note">This is an estimate built from our current price sheet — final pricing is confirmed by the shop before any order.</p>
+        <form name="price-estimate" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-config-form>
+        <input type="hidden" name="form-name" value="price-estimate">
+        <p hidden><label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <input type="hidden" name="model" data-config-field-model>
+        <input type="hidden" name="selections" data-config-field-selections>
+        <input type="hidden" name="estimated-total" data-config-field-total>
         <div class="price-config-customer">
           <label for="price-config-name">Your name</label>
-          <input type="text" id="price-config-name" data-config-name placeholder="Full name">
+          <input type="text" id="price-config-name" name="name" data-config-name placeholder="Full name" autocomplete="name" required>
+          <div class="form-row">
+            <div>
+              <label for="price-config-email">Email</label>
+              <input type="email" id="price-config-email" name="email" autocomplete="email" required>
+            </div>
+            <div>
+              <label for="price-config-phone">Phone (optional)</label>
+              <input type="tel" id="price-config-phone" name="phone" autocomplete="tel">
+            </div>
+          </div>
           <label for="price-config-notes">Notes for the shop</label>
-          <textarea id="price-config-notes" data-config-notes rows="3" placeholder="Timeline, color preferences, questions, etc."></textarea>
-          <p class="price-config-error" data-config-error hidden>Please enter your name before saving or sending.</p>
+          <textarea id="price-config-notes" name="notes" data-config-notes rows="3" placeholder="Timeline, color preferences, questions, etc."></textarea>
+          <p class="price-config-error" data-config-error hidden>Please enter your name before saving.</p>
+          <div class="form-success" data-config-success role="status">Thanks — your estimate has been sent to the shop. We'll follow up by phone or email.</div>
+          <div class="form-error" data-config-send-error role="alert">Sorry, your estimate didn't go through. Please try again, or call (207) 218-1020 or email <a href="mailto:hollandsboatshopinc@gmail.com">hollandsboatshopinc@gmail.com</a>.</div>
         </div>
         <div class="price-config-actions">
           <button type="button" class="btn btn-outline-dark" data-config-save>Save as PDF</button>
-          <button type="button" class="btn btn-primary" data-config-send>Email to the shop</button>
+          <button type="submit" class="btn btn-primary" data-config-send>Send to the shop</button>
         </div>
+        </form>
       </div>
     </div>
 
