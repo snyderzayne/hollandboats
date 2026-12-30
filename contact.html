@@ -48,8 +48,11 @@
     <div class="grid-2" style="align-items:start;">
       <div class="form-card">
         <h3>Send a message</h3>
-        <div class="form-success" data-form-success>Thanks — your message has been noted. We'll follow up by phone or email. (This form is a static demo; connect it to a form service or your email once hosted.)</div>
-        <form data-contact-form>
+        <div class="form-success" data-form-success>Thanks — your message has been sent. We'll follow up by phone or email.</div>
+        <div class="form-error" data-form-error role="alert">Sorry, your message didn't go through. Please try again, or call (207) 218-1020 or email <a href="mailto:hollandsboatshopinc@gmail.com">hollandsboatshopinc@gmail.com</a>.</div>
+        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-contact-form>
+          <input type="hidden" name="form-name" value="contact">
+          <p hidden><label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <div class="form-row">
             <div>
               <label for="name">Name</label>

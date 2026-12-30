@@ -54,17 +54,37 @@ document.addEventListener('DOMContentLoaded', function () {
     el.textContent = new Date().getFullYear();
   });
 
-  /* ---------- Contact form demo submit ---------- */
+  /* ---------- Contact form submit (Netlify Forms) ---------- */
   var contactForm = document.querySelector('[data-contact-form]');
   if (contactForm) {
+    var formSuccess = document.querySelector('[data-form-success]');
+    var formError = document.querySelector('[data-form-error]');
+    var submitButton = contactForm.querySelector('[type="submit"]');
+
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      var success = document.querySelector('[data-form-success]');
-      if (success) {
-        success.classList.add('is-visible');
-        success.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-      contactForm.reset();
+      var body = new URLSearchParams(new FormData(contactForm)).toString();
+      formSuccess.classList.remove('is-visible');
+      formError.classList.remove('is-visible');
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending…';
+
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body
+      }).then(function (res) {
+        if (!res.ok) throw new Error('Form submission failed: ' + res.status);
+        contactForm.reset();
+        return formSuccess;
+      }).catch(function () {
+        return formError;
+      }).then(function (message) {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Send message';
+        message.classList.add('is-visible');
+        message.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
     });
   }
 
