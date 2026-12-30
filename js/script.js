@@ -220,6 +220,23 @@ document.addEventListener('DOMContentLoaded', function () {
       mainImageEl.addEventListener('click', function () {
         openLightbox(currentIndex);
       });
+
+      // Swipe left or right on the photo to move through the gallery, wrapping at the ends
+      var swipeStart = null;
+      mainImageEl.addEventListener('touchstart', function (e) {
+        swipeStart = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+      }, { passive: true });
+      mainImageEl.addEventListener('touchcancel', function () { swipeStart = null; });
+      mainImageEl.addEventListener('touchend', function (e) {
+        if (!swipeStart) return;
+        var dx = e.changedTouches[0].clientX - swipeStart.x;
+        var dy = e.changedTouches[0].clientY - swipeStart.y;
+        swipeStart = null;
+        if (Math.abs(dx) <= 40 || Math.abs(dx) <= Math.abs(dy)) return;
+        var count = currentGallery.length;
+        var next = (currentIndex + (dx < 0 ? 1 : -1) + count) % count;
+        setMainImage(next, currentGallery, expandPanel.querySelectorAll('.model-expand-thumbs button'));
+      });
     }
   }
 
