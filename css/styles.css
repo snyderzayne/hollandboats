@@ -100,6 +100,8 @@ section{ padding:88px 0; }
 .btn-outline-dark:hover{ background:var(--navy-800); color:#fff; }
 .btn-outline-dark.is-active{ background:var(--navy-800); color:#fff; }
 .btn-see-more{ margin-top:20px; width:100%; justify-content:center; }
+/* Stretches the button over its whole card, so hovering or clicking anywhere on the card works */
+.btn-see-more::after{ content:""; position:absolute; inset:0; }
 .btn-sm{ padding:10px 18px; font-size:0.85rem; }
 
 /* ===== Nav ===== */
@@ -258,6 +260,7 @@ section{ padding:88px 0; }
 /* ===== Fleet / gallery cards ===== */
 .fleet-rows{ display:flex; flex-direction:column; gap:28px; }
 .model-card{
+  position:relative;
   background:#fff; border:1px solid var(--line); border-radius:var(--radius);
   overflow:hidden; box-shadow:var(--shadow-sm); display:flex; flex-direction:column;
   scroll-margin-top:calc(var(--header-h) + 16px);

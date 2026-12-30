@@ -209,6 +209,12 @@ document.addEventListener('DOMContentLoaded', function () {
     var closeBtn = expandPanel.querySelector('.model-expand-close');
     if (closeBtn) closeBtn.addEventListener('click', closePanel);
 
+    document.addEventListener('keydown', function (e) {
+      // With a photo open full screen, Escape closes just the photo
+      if (lightbox && lightbox.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closePanel();
+    });
+
     var mainImageEl = expandPanel.querySelector('.model-expand-main-image img');
     if (mainImageEl) {
       mainImageEl.addEventListener('click', function () {
