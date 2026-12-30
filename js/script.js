@@ -89,6 +89,13 @@ document.addEventListener('DOMContentLoaded', function () {
     var formError = document.querySelector('[data-form-error]');
     var submitButton = contactForm.querySelector('[type="submit"]');
 
+    // "Ask about this boat" links pass the listing's name along
+    var boat = new URLSearchParams(window.location.search).get('boat');
+    if (boat) {
+      contactForm.elements.model.value = 'Brokerage';
+      contactForm.elements.message.value = "I'm interested in the " + boat + ' listed on your website.';
+    }
+
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
       sendNetlifyForm(contactForm, submitButton, formSuccess, formError).then(function (sent) {
@@ -257,6 +264,17 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!lightbox.classList.contains('is-open')) lightbox.setAttribute('hidden', '');
     }, 220);
   }
+
+  /* Logbook and brokerage photos open in the same lightbox */
+  document.querySelectorAll('[data-photo-set]').forEach(function (set) {
+    var buttons = Array.from(set.querySelectorAll('[data-photo]'));
+    buttons.forEach(function (button, i) {
+      button.addEventListener('click', function () {
+        currentGallery = buttons.map(function (b) { return b.dataset.photo; });
+        openLightbox(i);
+      });
+    });
+  });
 
   if (lightbox) {
     if (lightboxCloseBtn) lightboxCloseBtn.addEventListener('click', closeLightbox);

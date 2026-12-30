@@ -594,6 +594,20 @@ details.price-breakdown .breakdown-body p{ font-size:0.88rem; margin:0; }
 /* ===== For Sale ===== */
 .listing-card{ background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow-sm); }
 .status-pill{ display:inline-block; font-size:0.7rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; padding:4px 10px; border-radius:999px; background:var(--teal); color:#fff; }
+.status-sale-pending{ background:var(--brass-600); }
+.status-sold{ background:var(--ink-500); }
+.listing-grid{ align-items:start; }
+.photo-button{ display:block; width:100%; height:100%; padding:0; border:0; background:none; cursor:zoom-in; }
+.photo-button img{ width:100%; height:100%; object-fit:cover; }
+.photo-button:focus-visible{ outline:2px solid var(--teal); outline-offset:-2px; }
+.entry-thumbs{ display:grid; grid-template-columns:repeat(auto-fill, minmax(72px, 1fr)); gap:6px; margin-top:6px; }
+.entry-thumbs .photo-button{ aspect-ratio:4/3; height:auto; }
+.listing-card .entry-thumbs{ padding:0 6px; }
+.listing-card .status-pill{ width:fit-content; margin-bottom:10px; }
+.listing-card .btn{ align-self:flex-start; }
+.timeline-item .entry-photos{ max-width:560px; margin-top:16px; }
+.timeline-item .art-frame{ border-radius:10px; }
+.timeline-item .entry-thumbs .photo-button{ border-radius:6px; overflow:hidden; }
 .empty-state{
   text-align:center; max-width:560px; margin:0 auto; padding:64px 32px;
   background:#fff; border:1px dashed var(--line); border-radius:var(--radius);

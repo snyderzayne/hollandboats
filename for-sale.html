@@ -45,24 +45,8 @@
 <section>
   <div class="container">
 
-    <!--
-      Listing template — duplicate this block for each boat and remove the comment wrapper.
-      <div class="listing-card">
-        <div class="art-frame"><img src="assets/models/holland-32.jpg" alt="" loading="lazy"></div>
-        <div class="model-card-body">
-          <span class="status-pill">Available</span>
-          <h3 class="model-title">1998 Holland 32</h3>
-          <p>Short description of condition, engine hours, and what's included.</p>
-          <div class="specs">
-            <span><strong>Year</strong>1998</span>
-            <span><strong>Engine</strong>Hours / make</span>
-            <span><strong>Asking</strong>$0,000</span>
-          </div>
-          <a href="contact.html" class="btn btn-outline-dark btn-sm" style="margin-top:16px;">Ask about this boat</a>
-        </div>
-      </div>
-    -->
-
+    <!-- Boats are added in Pages CMS and filled in by scripts/build.js. The message below shows when there are none. -->
+    <!-- BUILD:listings -->
     <div class="empty-state">
       <div class="icon-badge" style="margin:0 auto 20px; background:var(--cream-200);">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:24px;height:24px;color:var(--teal);"><path d="M3 17h18M5 17l1.5-7h11L19 17M8 10V6a2 2 0 012-2h4a2 2 0 012 2v4"/></svg>
@@ -70,6 +54,18 @@
       <h3>No listings right now</h3>
       <p>We don't have any Holland boats listed for brokerage at the moment. If you're looking to buy or sell one, get in touch and we'll let you know what's coming up — or help you track one down.</p>
       <a href="contact.html" class="btn btn-primary">Ask about brokerage</a>
+    </div>
+    <!-- /BUILD:listings -->
+
+    <!-- Full-screen photo lightbox: swipe or use arrow keys to move through the photos -->
+    <div class="lightbox" id="photo-lightbox" hidden>
+      <button class="lightbox-close" aria-label="Close photo viewer">&times;</button>
+      <button class="lightbox-nav lightbox-prev" aria-label="Previous photo">&lsaquo;</button>
+      <div class="lightbox-stage">
+        <img src="" alt="">
+      </div>
+      <button class="lightbox-nav lightbox-next" aria-label="Next photo">&rsaquo;</button>
+      <div class="lightbox-counter"></div>
     </div>
 
   </div>

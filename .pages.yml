@@ -1,0 +1,122 @@
+# Editing forms for Pages CMS (https://app.pagescms.org).
+# The site itself is built from the saved entries by scripts/build.js.
+media:
+  - name: photos
+    label: Photos
+    input: assets/uploads
+    output: /assets/uploads
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+
+content:
+  - name: logbook
+    label: Logbook
+    type: collection
+    path: content/logbook
+    format: json
+    filename: '{year}-{month}-{day}-{primary}.json'
+    subfolders: false
+    create:
+      label: New logbook post
+    view:
+      fields: [title, date, visible]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Headline
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+        description: The newest date shows at the top of the page.
+      - name: body
+        label: Write-up
+        type: text
+        description: Leave a blank line between paragraphs.
+      - name: photos
+        label: Photos
+        type: image
+        description: Optional. Click a photo on the website to see it full screen.
+        options:
+          multiple: { max: 12 }
+      - name: visible
+        label: Show on website
+        type: boolean
+        default: true
+        description: Turn off to hide this post without deleting it.
+
+  - name: listings
+    label: Boat Listings
+    type: collection
+    path: content/listings
+    format: json
+    filename: '{year}-{month}-{day}-{primary}.json'
+    subfolders: false
+    create:
+      label: New boat listing
+    view:
+      fields: [title, status, price, visible]
+      primary: title
+      sort: [listed, title, price]
+      default:
+        sort: listed
+        order: desc
+    fields:
+      - name: title
+        label: Boat
+        type: string
+        required: true
+        description: 'For example: 1998 Holland 32'
+      - name: status
+        label: Status
+        type: select
+        required: true
+        default: Available
+        options:
+          values: [Available, Sale pending, Sold]
+      - name: price
+        label: Asking price
+        type: number
+        description: Numbers only, for example 145000. Leave empty to show "Call for price".
+        options:
+          min: 0
+      - name: photos
+        label: Photos
+        type: image
+        description: The first photo is the main one.
+        options:
+          multiple: { max: 20 }
+      - name: description
+        label: Description
+        type: text
+        description: Condition, equipment and what's included. Leave a blank line between paragraphs.
+      - name: year
+        label: Year built
+        type: number
+      - name: engine
+        label: Engine
+        type: string
+        description: 'For example: Cummins 6BTA, 315 HP'
+      - name: hours
+        label: Engine hours
+        type: string
+      - name: location
+        label: Location
+        type: string
+        description: 'For example: Belfast, Maine'
+      - name: listed
+        label: Date listed
+        type: date
+        required: true
+        description: The newest listing shows first. Sold boats always go to the end.
+      - name: visible
+        label: Show on website
+        type: boolean
+        default: true
+        description: Turn off to hide this listing without deleting it.

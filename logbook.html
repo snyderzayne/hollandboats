@@ -44,23 +44,26 @@
 
 <section>
   <div class="container">
-    <!--
-      Add new entries at the TOP of this .timeline block (newest first).
-      Copy this block for each new post:
-
-      <div class="timeline-item">
-        <span class="year">Month Year</span>
-        <h3>Headline</h3>
-        <p>A sentence or two about the update. Add a photo with the same
-           .art-frame markup used elsewhere on the site if you want one.</p>
-      </div>
-    -->
+    <!-- Posts are added in Pages CMS and filled in by scripts/build.js. The message below shows when there are none. -->
+    <!-- BUILD:logbook -->
     <div class="timeline">
       <div class="timeline-item">
         <span class="year">Coming soon</span>
         <h3>Follow along here</h3>
         <p>This is where we'll start posting updates from the shop &mdash; new builds, launches, and anything else worth sharing. Nothing posted yet, so check back soon.</p>
       </div>
+    </div>
+    <!-- /BUILD:logbook -->
+
+    <!-- Full-screen photo lightbox: swipe or use arrow keys to move through the photos -->
+    <div class="lightbox" id="photo-lightbox" hidden>
+      <button class="lightbox-close" aria-label="Close photo viewer">&times;</button>
+      <button class="lightbox-nav lightbox-prev" aria-label="Previous photo">&lsaquo;</button>
+      <div class="lightbox-stage">
+        <img src="" alt="">
+      </div>
+      <button class="lightbox-nav lightbox-next" aria-label="Next photo">&rsaquo;</button>
+      <div class="lightbox-counter"></div>
     </div>
   </div>
 </section>
