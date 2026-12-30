@@ -122,6 +122,12 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // Moves the panel photo forward (1) or back (-1), wrapping at the ends
+  function stepMainImage(step) {
+    var count = currentGallery.length;
+    setMainImage((currentIndex + step + count) % count, currentGallery, expandPanel.querySelectorAll('.model-expand-thumbs button'));
+  }
+
   function closePanel() {
     if (!activeButton) return;
     expandPanel.classList.remove('is-open');
@@ -210,9 +216,12 @@ document.addEventListener('DOMContentLoaded', function () {
     if (closeBtn) closeBtn.addEventListener('click', closePanel);
 
     document.addEventListener('keydown', function (e) {
-      // With a photo open full screen, Escape closes just the photo
-      if (lightbox && lightbox.classList.contains('is-open')) return;
+      // With a photo open full screen, the keys control that instead
+      if (!activeButton || (lightbox && lightbox.classList.contains('is-open'))) return;
+      if (e.altKey || e.ctrlKey || e.metaKey) return; // leave browser shortcuts alone
       if (e.key === 'Escape') closePanel();
+      if (e.key === 'ArrowLeft') stepMainImage(-1);
+      if (e.key === 'ArrowRight') stepMainImage(1);
     });
 
     var mainImageEl = expandPanel.querySelector('.model-expand-main-image img');
@@ -221,7 +230,7 @@ document.addEventListener('DOMContentLoaded', function () {
         openLightbox(currentIndex);
       });
 
-      // Swipe left or right on the photo to move through the gallery, wrapping at the ends
+      // Swipe left or right on the photo to move through the gallery
       var swipeStart = null;
       mainImageEl.addEventListener('touchstart', function (e) {
         swipeStart = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
@@ -233,9 +242,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var dy = e.changedTouches[0].clientY - swipeStart.y;
         swipeStart = null;
         if (Math.abs(dx) <= 40 || Math.abs(dx) <= Math.abs(dy)) return;
-        var count = currentGallery.length;
-        var next = (currentIndex + (dx < 0 ? 1 : -1) + count) % count;
-        setMainImage(next, currentGallery, expandPanel.querySelectorAll('.model-expand-thumbs button'));
+        stepMainImage(dx < 0 ? 1 : -1);
       });
     }
   }
