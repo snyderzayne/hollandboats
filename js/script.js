@@ -288,15 +288,18 @@ document.addEventListener('DOMContentLoaded', function () {
     if (lightboxPrev) lightboxPrev.addEventListener('click', function () { showLightboxImage(currentIndex - 1); });
     if (lightboxNext) lightboxNext.addEventListener('click', function () { showLightboxImage(currentIndex + 1); });
 
+    // Anywhere except the photo itself and the buttons
+    function isBlankSpace(el) { return !el.closest('img, button'); }
+
     lightbox.addEventListener('click', function (e) {
-      if (e.target === lightbox) closeLightbox();
+      if (isBlankSpace(e.target)) closeLightbox();
     });
 
     var lbTouchStartX = null;
     var lbTouchStartY = null;
 
     lightbox.addEventListener('touchstart', function (e) {
-      if (e.touches.length !== 1) return;
+      if (e.touches.length !== 1) { lbTouchStartX = null; return; } // two fingers: not a swipe or tap
       lbTouchStartX = e.touches[0].clientX;
       lbTouchStartY = e.touches[0].clientY;
     }, { passive: true });
@@ -311,8 +314,13 @@ document.addEventListener('DOMContentLoaded', function () {
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
         if (dx < 0) showLightboxImage(currentIndex + 1);
         else showLightboxImage(currentIndex - 1);
+      } else if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && isBlankSpace(e.target)) {
+        // Browsers skip the click when a tap closely follows a swipe, so close on the tap itself.
+        // preventDefault keeps a late click from landing on the page underneath.
+        e.preventDefault();
+        closeLightbox();
       }
-    }, { passive: true });
+    }, { passive: false });
 
     document.addEventListener('keydown', function (e) {
       if (!lightbox.classList.contains('is-open')) return;
