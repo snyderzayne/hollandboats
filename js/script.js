@@ -181,6 +181,7 @@ document.addEventListener('DOMContentLoaded', function () {
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
         expandPanel.classList.add('is-open');
+        expandPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
 
